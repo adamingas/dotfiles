@@ -93,7 +93,10 @@ return {
 			})
 			vim.lsp.config('ruff',{})
 			vim.lsp.config("json-lsp",{})
-			vim.lsp.enable({'lua_ls', 'ruff', 'ty', 'json-lsp', 'terraformls'})
+			vim.lsp.config('ts_ls', {
+				filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'html' },
+			})
+			vim.lsp.enable({'lua_ls', 'ruff', 'ty', 'json-lsp', 'terraformls', 'ts_ls'})
 		end
 	},
 
