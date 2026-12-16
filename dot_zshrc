@@ -1,13 +1,13 @@
 
-export PATH="/Users/ext-adamos.spanashis/bin:$PATH"
-export PATH="/Users/ext-adamos.spanashis/go/bin:$PATH"
-export PATH="/Users/ext-adamos.spanashis/CodexProfiles/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/go/bin:$PATH"
+export PATH="$HOME/CodexProfiles/bin:$PATH"
 
-export PATH="/Users/ext-adamos.spanashis/.local/bin:$PATH"
-export PATH="$GOBIN:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+[[ -n "$GOBIN" ]] && export PATH="$GOBIN:$PATH"
 
 # pnpm
-export PNPM_HOME="/Users/ext-adamos.spanashis/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -19,14 +19,14 @@ export NVM_DIR="$HOME/.nvm"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # Added by Antigravity
-export PATH="/Users/ext-adamos.spanashis/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 alias ls="ls -l --color"
 
-source /Users/ext-adamos.spanashis/.aliases.zsh
+source "$HOME/.aliases.zsh"
 
 # bun completions
-[ -s "/Users/ext-adamos.spanashis/.bun/_bun" ] && source "/Users/ext-adamos.spanashis/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
