@@ -1,2 +1,1 @@
-require("cmp").setup.buffer { enabled = false }
-
+vim.opt_local.spell = true
