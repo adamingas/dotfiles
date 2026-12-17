@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $config -PathType Container)) {
 $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
 if ($existing) {
     if ($existing.LinkType -in 'Junction', 'SymbolicLink') {
-        $target = [IO.Path]::Combine((Split-Path $link), [string]$existing.Target[0])
+        $target = [IO.Path]::Combine((Split-Path $link), [string]$existing.Target)
         if ([IO.Path]::GetFullPath($target) -eq [IO.Path]::GetFullPath($config)) {
             return
         }
