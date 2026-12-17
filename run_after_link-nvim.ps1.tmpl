@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+$config = Join-Path '{{ .chezmoi.homeDir | replace "'" "''" }}' '.config\nvim'
+$link = Join-Path $env:LOCALAPPDATA 'nvim'
+if (-not (Test-Path -LiteralPath $config -PathType Container)) {
+    throw "Missing chezmoi-managed Neovim directory: $config"
+}
+$existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+if ($existing) {
+    if ($existing.LinkType -in 'Junction', 'SymbolicLink') {
+        $target = [IO.Path]::Combine((Split-Path $link), [string]$existing.Target[0])
+        if ([IO.Path]::GetFullPath($target) -eq [IO.Path]::GetFullPath($config)) {
+            return
+        }
+    }
+    throw "Neovim already has a configuration at $link. Move it aside before applying."
+}
+New-Item -ItemType Junction -Path $link -Target $config | Out-Null
+{{- end -}}
